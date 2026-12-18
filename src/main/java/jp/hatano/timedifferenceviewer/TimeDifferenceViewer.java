@@ -54,7 +54,7 @@ public class TimeDifferenceViewer extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(800, 600));
-        setMinimumSize(new java.awt.Dimension(380, 200));
+        setMinimumSize(new java.awt.Dimension(380, 275));
         setPreferredSize(new java.awt.Dimension(300, 300));
         setResizable(false);
 
