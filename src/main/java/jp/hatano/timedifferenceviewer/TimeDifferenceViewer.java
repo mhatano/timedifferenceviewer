@@ -12,7 +12,6 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.TimeZone;
 import javax.swing.Timer;
 
 /**
@@ -318,8 +317,8 @@ public class TimeDifferenceViewer extends javax.swing.JFrame {
         return jst;
     }
 
-    ZoneId istZoneID = TimeZone.getTimeZone("IST").toZoneId();
-    ZoneId jstZoneID = TimeZone.getTimeZone("JST").toZoneId();
+    ZoneId istZoneID = ZoneId.of("Asia/Kolkata");
+    ZoneId jstZoneID = ZoneId.of("Asia/Tokyo");
 
     private String getCorrespondingText(ZoneId targetZoneID, ZoneId sourceZoneID, String timeString) {
         ZonedDateTime datetime = ZonedDateTime.of(LocalDateTime.of(LocalDate.now(),LocalTime.parse(timeString,DateTimeFormatter.ofPattern("HH:mm"))),sourceZoneID);
