@@ -7,7 +7,6 @@ package jp.hatano.timedifferenceviewer;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -319,10 +318,13 @@ public class TimeDifferenceViewer extends javax.swing.JFrame {
 
     ZoneId istZoneID = ZoneId.of("Asia/Kolkata");
     ZoneId jstZoneID = ZoneId.of("Asia/Tokyo");
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
     private String getCorrespondingText(ZoneId targetZoneID, ZoneId sourceZoneID, String timeString) {
-        ZonedDateTime datetime = ZonedDateTime.of(LocalDateTime.of(LocalDate.now(),LocalTime.parse(timeString,DateTimeFormatter.ofPattern("HH:mm"))),sourceZoneID);
-        ZonedDateTime convertedDateTime = datetime.withZoneSameInstant(targetZoneID);
-        return convertedDateTime.format(DateTimeFormatter.ofPattern("HH:mm"));
+        return LocalTime.parse(timeString, TIME_FORMATTER)
+                .atDate(LocalDate.now())
+                .atZone(sourceZoneID)
+                .withZoneSameInstant(targetZoneID)
+                .format(TIME_FORMATTER);
     }
 }
